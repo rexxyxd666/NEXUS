@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110f">
+<title>NEXUS — Cyber Command Center</title>
+<style>
+:root{--bg:#050b0a;--panel:#0a1512;--panel2:#0d1d18;--line:#17392d;--accent:#42f5a1;--accent2:#19b879;--text:#e5fff2;--muted:#82a997;--danger:#ff6b78;--shadow:0 18px 60px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#0b3023 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#10251f 0,transparent 32%),var(--bg);color:var(--text);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1400px;margin:auto;padding:22px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);background:#08120fe8;backdrop-filter:blur(12px);padding:14px 18px;border-radius:16px;position:sticky;top:12px;z-index:5;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid var(--accent);border-radius:12px;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:21px;box-shadow:0 0 22px #42f5a122}.brand strong{font-size:17px;letter-spacing:4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.topright{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px}.live{color:var(--accent)}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;margin-top:18px}.sidebar,.panel,.hero{border:1px solid var(--line);background:linear-gradient(145deg,#0b1813ee,#07100dee);border-radius:16px;box-shadow:var(--shadow)}.sidebar{padding:14px;height:max-content;position:sticky;top:94px}.navlabel{color:#577968;font-size:10px;letter-spacing:2px;padding:9px 10px}.navbtn{width:100%;text-align:left;background:transparent;color:var(--muted);border:1px solid transparent;padding:11px 12px;border-radius:10px;margin:2px 0}.navbtn:hover,.navbtn.active{color:var(--accent);background:#10271d;border-color:#1a4935}.navbtn span{display:inline-block;width:25px}.sidefoot{border-top:1px solid var(--line);margin-top:14px;padding:14px 10px;color:#648674;font-size:11px}.main{min-width:0}.hero{padding:25px;position:relative;overflow:hidden}.hero:after{content:"N";position:absolute;right:34px;top:-45px;font-size:220px;font-weight:900;color:#42f5a108;pointer-events:none}.eyebrow{color:var(--accent);letter-spacing:3px;font-size:10px}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.1;margin:12px 0 8px;letter-spacing:2px}.hero p{color:var(--muted);max-width:640px;margin:0}.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid var(--line);background:#10231a;color:var(--text);padding:10px 14px;border-radius:9px}.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.primary{background:var(--accent);color:#03110a;border-color:var(--accent);font-weight:800}.btn.danger{color:var(--danger)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{padding:16px;border:1px solid var(--line);background:#0a1712;border-radius:13px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.stat strong{display:block;font-size:24px;margin-top:6px;color:var(--accent)}.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}.panel{padding:18px;margin-bottom:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:13px;letter-spacing:2px;margin:0}.tag{font-size:10px;color:var(--accent);border:1px solid #1c553b;border-radius:20px;padding:4px 8px}.terminal{background:#030907;border:1px solid #17432f;border-radius:12px;padding:14px;min-height:220px}.termout{height:170px;overflow:auto;color:#a7d9bb;font-size:12px;white-space:pre-wrap}.prompt{display:flex;gap:8px;align-items:center;border-top:1px solid #163425;padding-top:10px;margin-top:8px}.prompt b{color:var(--accent)}.prompt input{background:transparent;border:0;outline:0;color:var(--text);width:100%;min-width:0}.input,.area{width:100%;background:#06100c;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);outline:none}.input:focus,.area:focus{border-color:var(--accent)}.area{min-height:115px;resize:vertical}.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#09140f}.item .grow{flex:1;min-width:0;overflow-wrap:anywhere}.item.done .grow{text-decoration:line-through;color:#648674}.item button{background:transparent;color:var(--muted);border:0}.muted{color:var(--muted)}.row{display:flex;gap:8px}.row>*{min-width:0}.row .input{flex:1}.hidden{display:none!important}.page{display:none}.page.active{display:block}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tool{border:1px solid var(--line);background:#09150f;padding:16px;border-radius:12px}.tool strong{display:block;color:var(--accent);margin-bottom:5px}.tool p{color:var(--muted);font-size:12px;min-height:36px}.result{padding:12px;border-radius:9px;background:#06100c;border:1px dashed #22543c;color:var(--accent);margin-top:10px;overflow-wrap:anywhere}.footer{text-align:center;color:#527363;font-size:10px;letter-spacing:1px;padding:25px 0}.notice{padding:12px;border:1px solid #5b4c22;background:#211c0c;color:#d8c78a;border-radius:10px;font-size:12px}.creator{color:var(--accent)}.matrix{position:fixed;inset:0;pointer-events:none;opacity:.10;z-index:-1}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px;padding:8px}.navlabel,.sidefoot{display:none}.navbtn{white-space:nowrap;width:auto;margin:0}.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:10px}.topbar{top:6px;padding:10px}.topright .statusword{display:none}.stats{grid-template-columns:repeat(2,1fr)}.toolgrid{grid-template-columns:1fr 1fr}.hero{padding:20px}.hero:after{font-size:140px;right:5px}.brand strong{letter-spacing:2px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<canvas class="matrix" id="matrix"></canvas>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="logo">N</div><div><strong>NEXUS</strong><small>CYBER COMMAND CENTER</small></div></div>
+ <div class="topright"><span class="live">● <span class="statusword">SYSTEM ONLINE</span></span><span id="clock">--:--:--</span></div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="navlabel">WORKSPACE</div>
+  <button class="navbtn active" data-page="overview"><span>◈</span> Overview</button>
+  <button class="navbtn" data-page="terminal"><span>⌘</span> Terminal</button>
+  <button class="navbtn" data-page="tasks"><span>✓</span> Task Manager</button>
+  <button class="navbtn" data-page="notes"><span>▤</span> Notes Vault</button>
+  <button class="navbtn" data-page="tools"><span>⚙</span> Tools Lab</button>
+  <button class="navbtn" data-page="about"><span>ⓘ</span> About NEXUS</button>
+  <div class="sidefoot">LOCAL WEB EDITION<br><span class="creator" id="sideCreator">CREATED BY YOU</span></div>
+ </aside>
+ <main class="main">
+  <section class="page active" id="page-overview">
+   <div class="hero">
+    <div class="eyebrow">WELCOME TO YOUR COMMAND CENTER</div>
+    <h1>THINK. BUILD.<br><span class="creator">EXECUTE.</span></h1>
+    <p>NEXUS adalah dashboard cyber-style untuk produktivitas, catatan, tugas, dan tools sederhana. Dibuat sebagai proyek personal yang bisa dicoba langsung dari browser.</p>
+    <div class="heroactions"><button class="btn primary" onclick="showPage('terminal')">Launch Terminal ↗</button><button class="btn" onclick="showPage('about')">Explore NEXUS</button></div>
+   </div>
+   <div class="stats">
+    <div class="stat"><small>LOCAL TASKS</small><strong id="statTasks">0</strong></div>
+    <div class="stat"><small>COMPLETED</small><strong id="statDone">0</strong></div>
+    <div class="stat"><small>SAVED NOTES</small><strong id="statNotes">0</strong></div>
+    <div class="stat"><small>SESSION</small><strong id="statSession">LIVE</strong></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><div class="panelhead"><h2>QUICK TERMINAL</h2><span class="tag">INTERACTIVE</span></div><div class="terminal"><div class="termout" id="quickOut">NEXUS Web Console [Version 6.0]\nType "help" to see available commands.\nThis is a safe simulated terminal.</div><div class="prompt"><b>nexus@web:~$</b><input id="quickInput" placeholder="type help..." autocomplete="off"></div></div></div>
+    <div class="panel"><div class="panelhead"><h2>SESSION INFO</h2><span class="tag">BROWSER</span></div><p class="muted">Current time</p><h2 id="fullDate" style="font-size:20px;color:var(--accent)">—</h2><p class="muted">Browser</p><div id="browserInfo">Checking browser…</div><p class="muted" style="margin-top:16px">Creator</p><strong class="creator" id="creatorDisplay">CREATED BY YOU</strong></div>
+   </div>
+  </section>
+  <section class="page" id="page-terminal">
+   <div class="panel"><div class="panelhead"><h2>NEXUS TERMINAL</h2><span class="tag">SAFE SIMULATION</span></div><div class="terminal"><div class="termout" id="termOut">NEXUS Terminal v6.0\nWelcome. Type help for commands.\n</div><div class="prompt"><b>nexus@web:~$</b><input id="termInput" placeholder="help" autocomplete="off"></div></div><p class="muted">Terminal ini menjalankan perintah demo NEXUS, bukan shell Android/Linux sungguhan.</p></div>
+  </section>
+  <section class="page" id="page-tasks">
+   <div class="panel"><div class="panelhead"><h2>TASK MANAGER</h2><span class="tag">SAVED IN THIS BROWSER</span></div><div class="row"><input class="input" id="taskInput" placeholder="Tulis tugas baru..."><button class="btn primary" id="addTask">Add task +</button></div><div class="list" id="taskList" style="margin-top:14px"></div></div>
+  </section>
+  <section class="page" id="page-notes">
+   <div class="panel"><div class="panelhead"><h2>NOTES VAULT</h2><span class="tag">PRIVATE TO THIS BROWSER</span></div><input class="input" id="noteTitle" placeholder="Judul catatan"><textarea class="area" id="noteBody" placeholder="Tulis ide, catatan, atau rencana..."></textarea><div class="row" style="margin-top:9px"><button class="btn primary" id="saveNote">Save note</button><button class="btn" id="clearNoteForm">Clear</button></div><div class="list" id="noteList" style="margin-top:16px"></div></div>
+  </section>
+  <section class="page" id="page-tools">
+   <div class="panel"><div class="panelhead"><h2>TOOLS LAB</h2><span class="tag">OFFLINE TOOLS</span></div><div class="toolgrid">
+    <div class="tool"><strong>⌗ Calculator</strong><p>Kalkulator dasar.</p><input class="input" id="calcInput" placeholder="(25*4)/2"><button class="btn" style="margin-top:8px" id="calcBtn">Calculate</button><div class="result" id="calcResult">Result appears here.</div></div>
+    <div class="tool"><strong>◷ Stopwatch</strong><p>Pengukur waktu sederhana.</p><div class="result" id="stopwatch">00:00.0</div><button class="btn" id="swStart">Start</button> <button class="btn" id="swReset">Reset</button></div>
+    <div class="tool"><strong>⇄ Converter</strong><p>Kilometer ke meter.</p><input class="input" id="kmInput" type="number" placeholder="Masukkan km"><button class="btn" id="convertBtn" style="margin-top:8px">Convert</button><div class="result" id="convertResult">Result appears here.</div></div>
+   </div></div>
+  </section>
+  <section class="page" id="page-about">
+   <div class="panel"><div class="eyebrow">THE PROJECT</div><h1 style="font-size:34px">About <span class="creator">NEXUS</span></h1><p class="muted">NEXUS adalah proyek dashboard web bergaya cyber terminal. Tujuannya menggabungkan tampilan futuristik dengan alat produktivitas sederhana yang mudah dicoba siapa saja.</p><div class="notice">Info transparansi: browser tidak memberi akses bebas ke sistem Android. Karena itu, informasi perangkat yang ditampilkan terbatas dan terminal NEXUS adalah simulasi perintah, bukan akses ke shell sungguhan.</div><h2 style="margin-top:24px">PROJECT IDENTITY</h2><label class="muted" for="creatorInput">Nama creator / nama brand kamu</label><div class="row" style="margin-top:7px"><input class="input" id="creatorInput" placeholder="Contoh: Rexxy"><button class="btn primary" id="saveCreator">Save identity</button></div><p class="muted">Nama ini tampil sebagai kredit pembuat di halaman NEXUS pada browser ini.</p><h2 style="margin-top:24px">ROADMAP</h2><div class="list"><div class="item">01 · Web dashboard responsive</div><div class="item">02 · Terminal demo interaktif</div><div class="item">03 · Notes & task manager lokal</div><div class="item">04 · Tools lab dan animasi</div><div class="item">05 · Siap dipublikasikan sebagai website statis</div></div></div>
+  </section>
+  <div class="footer">NEXUS WEB EDITION · BUILT TO EXPLORE · <span class="creator" id="footerCreator">CREATED BY YOU</span></div>
+ </main>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("nexus_"+k))??d}catch{return d}},set(k,v){localStorage.setItem("nexus_"+k,JSON.stringify(v))}};
+function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+name).classList.add("active");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function updateClock(){const d=new Date();$("clock").textContent=d.toLocaleTimeString("id-ID");$("fullDate").textContent=d.toLocaleString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+setInterval(updateClock,1000);updateClock();
+$("browserInfo").textContent=navigator.userAgent.includes("Android")?"Android browser":navigator.platform||"Web browser";
+function refreshStats(){const tasks=store.get("tasks",[]),notes=store.get("notes",[]);$("statTasks").textContent=tasks.length;$("statDone").textContent=tasks.filter(t=>t.done).length;$("statNotes").textContent=notes.length;}
+function renderTasks(){const tasks=store.get("tasks",[]);$("taskList").innerHTML="";if(!tasks.length){$("taskList").innerHTML='<p class="muted">Belum ada tugas. Tambahkan target pertamamu.</p>';}tasks.forEach((t,i)=>{const row=document.createElement("div");row.className="item"+(t.done?" done":"");const check=document.createElement("input");check.type="checkbox";check.checked=t.done;check.addEventListener("change",()=>{const a=store.get("tasks",[]);a[i].done=check.checked;store.set("tasks",a);renderTasks()});const text=document.createElement("div");text.className="grow";text.textContent=t.text;const del=document.createElement("button");del.textContent="✕";del.title="Hapus";del.addEventListener("click",()=>{const a=store.get("tasks",[]);a.splice(i,1);store.set("tasks",a);renderTasks()});row.append(check,text,del);$("taskList").append(row)});refreshStats();}
+$("addTask").onclick=()=>{const v=$("taskInput").value.trim();if(!v)return;const a=store.get("tasks",[]);a.push({text:v,done:false});store.set("tasks",a);$("taskInput").value="";renderTasks()};
+function renderNotes(){const notes=store.get("notes",[]);$("noteList").innerHTML="";if(!notes.length)$("noteList").innerHTML='<p class="muted">Belum ada catatan tersimpan.</p>';notes.forEach((n,i)=>{const card=document.createElement("div");card.className="item";const wrap=document.createElement("div");wrap.className="grow";const title=document.createElement("strong");title.textContent=n.title||"Untitled";const body=document.createElement("div");body.className="muted";body.textContent=n.body;const date=document.createElement("small");date.className="muted";date.textContent=n.date;wrap.append(title,body,date);const del=document.createElement("button");del.textContent="✕";del.addEventListener("click",()=>{const a=store.get("notes",[]);a.splice(i,1);store.set("notes",a);renderNotes()});card.append(wrap,del);$("noteList").append(card)});refreshStats();}
+$("saveNote").onclick=()=>{const body=$("noteBody").value.trim(),title=$("noteTitle").value.trim();if(!body&&!title)return;const a=store.get("notes",[]);a.unshift({title,body,date:new Date().toLocaleString("id-ID")});store.set("notes",a);$("noteTitle").value="";$("noteBody").value="";renderNotes()};
+$("clearNoteForm").onclick=()=>{$("noteTitle").value="";$("noteBody").value=""};
+function terminalRun(input,out){const cmd=input.trim();if(!cmd)return;const args=cmd.toLowerCase();let response="";if(args==="help")response="COMMANDS\n help      show this help\n about     about NEXUS\n date      show current date\n time      show current time\n whoami    show demo user\n neofetch  show browser environment\n tasks     count saved tasks\n notes     count saved notes\n clear     clear terminal";else if(args==="about")response="NEXUS Web Edition v6.0\nA browser-based cyber dashboard project.";else if(args==="date")response=new Date().toLocaleDateString("id-ID",{dateStyle:"full"});else if(args==="time")response=new Date().toLocaleTimeString("id-ID");else if(args==="whoami")response="guest@nexus-web";else if(args==="neofetch")response="NEXUS WEB EDITION\nOS: Browser sandbox\nRuntime: JavaScript\nDevice: "+(navigator.userAgent.includes("Android")?"Android browser":"Web browser")+"\nAccess: Limited browser APIs";else if(args==="tasks")response="Saved tasks: "+store.get("tasks",[]).length;else if(args==="notes")response="Saved notes: "+store.get("notes",[]).length;else if(args==="clear"){out.textContent="";return}else response="Command not found: "+cmd+"\nType help to see available commands.";out.textContent+="\n\nnexus@web:~$ "+cmd+"\n"+response;out.scrollTop=out.scrollHeight;}
+function bindTerminal(input,out){input.addEventListener("keydown",e=>{if(e.key==="Enter"){terminalRun(input.value,out);input.value=""}})}
+bindTerminal($("termInput"),$("termOut"));bindTerminal($("quickInput"),$("quickOut"));
+$("calcBtn").onclick=()=>{const s=$("calcInput").value.trim();if(!/^[0-9+\-*/().%\s]+$/.test(s)){$("calcResult").textContent="Input tidak valid";return}try{const result=Function('"use strict";return ('+s+')')();$("calcResult").textContent=Number.isFinite(result)?String(result):"Hasil tidak valid"}catch{$("calcResult").textContent="Ekspresi tidak valid"}};
+$("convertBtn").onclick=()=>{const n=Number($("kmInput").value);$("convertResult").textContent=Number.isFinite(n)?(n*1000).toLocaleString("id-ID")+" meter":"Masukkan angka yang valid"};
+let swStart=0,swElapsed=0,swTimer=null;function drawSW(){const t=swElapsed+(swTimer?performance.now()-swStart:0);const m=Math.floor(t/60000),s=(t%60000)/1000;$("stopwatch").textContent=String(m).padStart(2,"0")+":"+s.toFixed(1).padStart(4,"0")}
+$("swStart").onclick=()=>{if(swTimer){clearInterval(swTimer);swElapsed+=performance.now()-swStart;swTimer=null;$("swStart").textContent="Resume"}else{swStart=performance.now();swTimer=setInterval(drawSW,100);$("swStart").textContent="Pause"}};
+$("swReset").onclick=()=>{clearInterval(swTimer);swTimer=null;swElapsed=0;$("swStart").textContent="Start";drawSW()};
+function creator(){const name=store.get("creator","YOU");const label="CREATED BY "+name.toUpperCase();["sideCreator","creatorDisplay","footerCreator"].forEach(id=>$(id).textContent=label);$("creatorInput").value=name==="YOU"?"":name}
+$("saveCreator").onclick=()=>{const n=$("creatorInput").value.trim()||"YOU";store.set("creator",n);creator()};
+creator();renderTasks();renderNotes();refreshStats();
+// Decorative Matrix rain. It has no network or device access.
+const canvas=$("matrix"),ctx=canvas.getContext("2d");let drops=[];
+function resizeMatrix(){canvas.width=innerWidth;canvas.height=innerHeight;drops=Array(Math.ceil(canvas.width/18)).fill(1)}
+addEventListener("resize",resizeMatrix);resizeMatrix();
+setInterval(()=>{ctx.fillStyle="rgba(5,11,10,.12)";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle="#42f5a1";ctx.font="13px monospace";drops.forEach((y,i)=>{ctx.fillText("01アイNEXUS"[Math.floor(Math.random()*9)],i*18,y*18);if(y*18>canvas.height&&Math.random()>.975)drops[i]=0;drops[i]++})},75);
+</script>
+</body>
+</html>
